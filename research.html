@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=2">
+<link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -21,12 +21,12 @@
 <img src="assets/biodot-mark-light.svg" alt="" width="42" height="42"><span>BIODOT<small>LAB</small></span>
 </a>
 <nav class="nav" aria-label="Main">
-<ul><li><a href="index.html">Home</a></li><li><a href="team.html">Team</a></li><li><a href="research.html" aria-current="page">Research</a></li><li><a href="publications.html">Publications</a></li><li><a href="news.html">News</a></li><li><a href="collaborators.html">Collaborators</a></li><li><a href="alumni.html">Alumni</a></li><li><a href="join-us.html">Join us</a></li></ul>
+<ul><li><a href="index.html">Home</a></li><li><a href="team.html">Team</a></li><li><a href="research.html" aria-current="page">Research</a></li><li><a href="biobank.html">Biobank</a></li><li><a href="publications.html">Publications</a></li><li><a href="news.html">News</a></li><li><a href="collaborators.html">Collaborators</a></li><li><a href="alumni.html">Alumni</a></li><li><a href="join-us.html">Join us</a></li></ul>
 </nav>
 <details class="menu">
 <summary aria-label="Open menu">Menu</summary>
 <nav aria-label="Main">
-<ul><li><a href="index.html">Home</a></li><li><a href="team.html">Team</a></li><li><a href="research.html" aria-current="page">Research</a></li><li><a href="publications.html">Publications</a></li><li><a href="news.html">News</a></li><li><a href="collaborators.html">Collaborators</a></li><li><a href="alumni.html">Alumni</a></li><li><a href="join-us.html">Join us</a></li></ul>
+<ul><li><a href="index.html">Home</a></li><li><a href="team.html">Team</a></li><li><a href="research.html" aria-current="page">Research</a></li><li><a href="biobank.html">Biobank</a></li><li><a href="publications.html">Publications</a></li><li><a href="news.html">News</a></li><li><a href="collaborators.html">Collaborators</a></li><li><a href="alumni.html">Alumni</a></li><li><a href="join-us.html">Join us</a></li></ul>
 </nav>
 </details>
 </div>
@@ -40,23 +40,66 @@
 <section class="section"><div class="wrap">
 <div class="theme-block" id="bioinformatics">
 <div class="theme-dot" aria-hidden="true"></div>
-<div><h2>Bioinformatics</h2><p>We build open tools that take raw sequencing data to answers clinicians can use. They include DNAscan, a pipeline for analysing, annotating and visualising sequencing data on an ordinary computer, and methods for calling clinically reportable structural variants. Our code is shared openly on GitHub.</p></div>
+<div><h2>Bioinformatics</h2><p>We build open tools that take raw sequencing data all the way to answers clinicians and researchers can use. Our pipelines run on an ordinary computer or scale up to thousands of genomes, and they find the kinds of genetic change that standard analyses miss: structural variants, repeat expansions, transposable elements and human endogenous retroviruses (HERVs).</p><p>All of our code is shared openly, so other groups can check, reuse and build on our work.</p>
+<h3 class="mini-head">Selected projects</h3>
+<ul class="projects">
+<li><strong>DNAscan and DNAscan2</strong>: end-to-end pipelines for analysing, annotating and visualising next-generation sequencing data, from single variants to large structural changes. <a class="ref" href="https://pubmed.ncbi.nlm.nih.gov/31029080/" target="_blank" rel="noopener">Paper 1</a> <a class="ref" href="https://pubmed.ncbi.nlm.nih.gov/37010501/" target="_blank" rel="noopener">Paper 2</a></li>
+<li><strong>ALSgeneScanner</strong>: a pipeline for interpreting DNA sequencing data from people with ALS against known ALS genes. <a class="ref" href="https://pubmed.ncbi.nlm.nih.gov/30835568/" target="_blank" rel="noopener">Paper</a></li>
+<li><strong>RetroSnake and HERV detection</strong>: tools to find human endogenous retroviruses in genome data, and a benchmark of existing methods. <a class="ref" href="https://pubmed.ncbi.nlm.nih.gov/36339261/" target="_blank" rel="noopener">Paper 1</a> <a class="ref" href="https://pubmed.ncbi.nlm.nih.gov/36845320/" target="_blank" rel="noopener">Paper 2</a></li>
+<li><strong>Structural variants in 6,500 genomes</strong>: the largest structural variant analysis in ALS, using Project MinE whole genomes. <a class="ref" href="https://pubmed.ncbi.nlm.nih.gov/35091648/" target="_blank" rel="noopener">Paper</a></li>
+<li><strong>Telomere length from whole genomes</strong>: measuring telomere length directly from sequencing data in thousands of people. <a class="ref" href="https://pubmed.ncbi.nlm.nih.gov/30931641/" target="_blank" rel="noopener">Paper 1</a> <a class="ref" href="https://pubmed.ncbi.nlm.nih.gov/36589292/" target="_blank" rel="noopener">Paper 2</a></li>
+<li><strong>SOD1-ALS-Browser</strong>: a web tool to explore how different SOD1 variants relate to clinical features. <a class="ref" href="https://pubmed.ncbi.nlm.nih.gov/37534756/" target="_blank" rel="noopener">Paper</a></li>
+</ul></div>
 </div>
 <div class="theme-block" id="biomarkers">
 <div class="theme-dot" aria-hidden="true"></div>
-<div><h2>Biomarkers</h2><p>A reliable biomarker tells you who has ALS, how quickly it is progressing and whether a treatment is working. We develop protein-based biomarkers for neurodegeneration, and have helped validate plasma neurofilament light as a diagnostic marker across multiple centres.</p></div>
+<div><h2>Biomarkers</h2><p>A reliable biomarker tells you who has ALS, how quickly it is progressing and whether a treatment is working. We study markers in blood and cerebrospinal fluid, from proteins such as neurofilament light to RNA carried in exosomes, and test how well they predict disease course.</p><p>Much of this work uses samples from the <a href="biobank.html">King's MND Biobank</a>, which our lab hosts.</p>
+<h3 class="mini-head">Selected projects</h3>
+<ul class="projects">
+<li><strong>Plasma neurofilament light</strong>: a multicentre study testing the diagnostic value of plasma NfL across neurodegenerative diseases. <a class="ref" href="https://pubmed.ncbi.nlm.nih.gov/34099648/" target="_blank" rel="noopener">Paper</a></li>
+<li><strong>TRICALS risk score and NfL</strong>: comparing a clinical risk score with neurofilament as a predictor of ALS progression. <a class="ref" href="https://pubmed.ncbi.nlm.nih.gov/42836993/" target="_blank" rel="noopener">Paper</a></li>
+<li><strong>Exosomal HERV-K in plasma</strong>: showing HERV-K transcripts carried in plasma exosomes are increased in ALS. <a class="ref" href="https://pubmed.ncbi.nlm.nih.gov/42436372/" target="_blank" rel="noopener">Paper</a></li>
+<li><strong>Biomarkers in ALS trials</strong>: a review of how biomarkers move from discovery to clinical use in trials. <a class="ref" href="https://pubmed.ncbi.nlm.nih.gov/41395267/" target="_blank" rel="noopener">Paper</a></li>
+<li><strong>Biomarker development with the King's MND Biobank</strong>: an MND Association-funded project (2025 to 2026) linking the biobank with the UK MND Research Institute.</li>
+<li><strong>Subtypes of ALS and FTD</strong>: using machine learning on a range of biological measures to find disease subgroups (MND Association fellowship).</li>
+</ul></div>
 </div>
 <div class="theme-block" id="drug-discovery">
 <div class="theme-dot" aria-hidden="true"></div>
-<div><h2>Drug discovery</h2><p>Genetic evidence points to the genes and pathways that drive disease, and drugs aimed at genetically supported targets are more likely to succeed. We combine genetics, big data and AI to find new targets for ALS and dementia and to rank existing ones. Ahmad leads the Drug Discovery and Trials Optimisation working group in the DEMON network.</p></div>
+<div><h2>Drug discovery</h2><p>Drugs aimed at genetically supported targets are more likely to succeed. We combine genetics, transcriptomics, big data and AI to find new treatment targets for ALS and dementia, to validate them, and to rank existing drugs that could be repurposed.</p><p>Ahmad leads the Drug Discovery and Trials Optimisation working group in the DEMON network.</p>
+<h3 class="mini-head">Selected projects</h3>
+<ul class="projects">
+<li><strong>MND STaR</strong>: the King's and LifeArc partnership for validating MND treatment targets (2024 to 2026), led by Ahmad.</li>
+<li><strong>Sex-specific target discovery in ALS</strong>: a data-driven precision medicine project funded through the Longitude Prize on ALS (2026).</li>
+<li><strong>Drug repurposing for C9orf72 ALS/FTD</strong>: a mechanism-free approach to repurposing drugs using large-scale genomic data. <a class="ref" href="https://pubmed.ncbi.nlm.nih.gov/39437787/" target="_blank" rel="noopener">Paper</a></li>
+<li><strong>Transcriptomic signals for new drugs</strong>: using gene expression signals to suggest drug candidates and improve risk prediction. <a class="ref" href="https://pubmed.ncbi.nlm.nih.gov/39170265/" target="_blank" rel="noopener">Paper</a></li>
+<li><strong>NEUROHACK</strong>: an MND Association-funded project using AI to find therapeutic targets, with Prof David Llewellyn.</li>
+</ul></div>
 </div>
 <div class="theme-block" id="omics">
 <div class="theme-dot" aria-hidden="true"></div>
-<div><h2>Omics</h2><p>Through Project MinE, we analyse whole genomes from thousands of people with ALS. Our structural variant analysis of 6,500 genomes linked changes in C9orf72, VCP and ERBB4 to ALS risk and to how the disease presents. Ahmad chairs Project MinE's Trans-Ancestral Genetics working group, so that ALS genetics reflects people of every ancestry, not only those of European descent.</p></div>
+<div><h2>Omics</h2><p>Through Project MinE, the world's largest ALS genetics consortium, we analyse whole genomes, methylation and expression data from thousands of people with ALS. We look for the genes and variants that change risk, age of onset and survival.</p><p>Ahmad chairs Project MinE's Trans-Ancestral Genetics working group, so that ALS genetics reflects people of every ancestry, and leads Project MinE's team in the Longitude Prize on ALS.</p>
+<h3 class="mini-head">Selected projects</h3>
+<ul class="projects">
+<li><strong>Project MinE genome-wide studies</strong>: common and rare variant analyses identifying 15 ALS risk loci. <a class="ref" href="https://pubmed.ncbi.nlm.nih.gov/34873335/" target="_blank" rel="noopener">Paper</a></li>
+<li><strong>Oligogenic ALS</strong>: showing many people carry more than one ALS-linked variant, with implications for genetic testing and counselling. <a class="ref" href="https://pubmed.ncbi.nlm.nih.gov/39947885/" target="_blank" rel="noopener">Paper</a></li>
+<li><strong>DNA methylation in ALS</strong>: genome-wide methylation changes in metabolic, inflammatory and cholesterol pathways, and sex-specific differences. <a class="ref" href="https://pubmed.ncbi.nlm.nih.gov/35196023/" target="_blank" rel="noopener">Paper 1</a> <a class="ref" href="https://pubmed.ncbi.nlm.nih.gov/39651197/" target="_blank" rel="noopener">Paper 2</a></li>
+<li><strong>Pharmacogenetics</strong>: CYP2D6 variants and their link to ALS risk and survival. <a class="ref" href="https://pubmed.ncbi.nlm.nih.gov/42161327/" target="_blank" rel="noopener">Paper</a></li>
+<li><strong>ALS genetics worldwide</strong>: studies in Kuwait, Ethiopia and Guatemala that bring under-represented populations into genetic research. <a class="ref" href="https://pubmed.ncbi.nlm.nih.gov/42183197/" target="_blank" rel="noopener">Paper 1</a> <a class="ref" href="https://pubmed.ncbi.nlm.nih.gov/37496277/" target="_blank" rel="noopener">Paper 2</a> <a class="ref" href="https://pubmed.ncbi.nlm.nih.gov/41179496/" target="_blank" rel="noopener">Paper 3</a></li>
+<li><strong>Molecular subtypes</strong>: MRC and LifeArc-funded projects validating ALS molecular profiles for diagnosis and stratification.</li>
+</ul></div>
 </div>
 <div class="theme-block" id="trials">
 <div class="theme-dot" aria-hidden="true"></div>
-<div><h2>Trials</h2><p>We use what we learn about genetics and progression to make trials smaller, faster and fairer. Our work includes showing at which stage riluzole prolongs survival in ALS, standardising King's clinical staging, and VariantSurvival, a tool for finding genotypes linked to treatment response.</p></div>
+<div><h2>Trials</h2><p>We use what we learn about genetics and progression to make trials smaller, faster and fairer: choosing the right people, at the right stage, and measuring the right outcomes.</p><p>Our tools help predict key events in the disease and spot genotypes linked to treatment response.</p>
+<h3 class="mini-head">Selected projects</h3>
+<ul class="projects">
+<li><strong>King's clinical staging</strong>: a standard operating procedure for staging ALS and its comparison across countries and with MiToS staging. <a class="ref" href="https://pubmed.ncbi.nlm.nih.gov/30773950/" target="_blank" rel="noopener">Paper 1</a> <a class="ref" href="https://pubmed.ncbi.nlm.nih.gov/35852375/" target="_blank" rel="noopener">Paper 2</a> <a class="ref" href="https://pubmed.ncbi.nlm.nih.gov/28054828/" target="_blank" rel="noopener">Paper 3</a></li>
+<li><strong>When riluzole works</strong>: showing at which stage riluzole prolongs survival. <a class="ref" href="https://pubmed.ncbi.nlm.nih.gov/29525492/" target="_blank" rel="noopener">Paper</a></li>
+<li><strong>MIROCALS</strong>: a phase 2b trial of low-dose IL-2 added to riluzole. <a class="ref" href="https://pubmed.ncbi.nlm.nih.gov/40354799/" target="_blank" rel="noopener">Paper</a></li>
+<li><strong>VariantSurvival</strong>: a tool to find genotypes linked to treatment response in trial data. <a class="ref" href="https://pubmed.ncbi.nlm.nih.gov/37885757/" target="_blank" rel="noopener">Paper</a></li>
+<li><strong>predicTTE</strong>: machine learning for time-to-event prediction, applied to the timing of gastrostomy in ALS. <a class="ref" href="https://pubmed.ncbi.nlm.nih.gov/41075354/" target="_blank" rel="noopener">Paper 1</a> <a class="ref" href="https://pubmed.ncbi.nlm.nih.gov/39091819/" target="_blank" rel="noopener">Paper 2</a></li>
+</ul></div>
 </div>
 </div></section>
 </main>
@@ -90,5 +133,6 @@ King's College London<br>
 <p class="foot-base">&copy; 2026 BIODOT Lab, King's College London</p>
 </div>
 </footer>
+<script src="js/site.js?v=3"></script>
 </body>
 </html>
