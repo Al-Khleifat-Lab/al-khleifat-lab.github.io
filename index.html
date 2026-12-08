@@ -10,8 +10,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;600;800&family=Funnel+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a confident research group, warm not corporate.
-   IDEA: the lab's own data graphics. A Manhattan plot (one dot per variant) and a sample plate (a grid of wells) carry the "dot".
-   PICTURE: a full-width Manhattan plot under the headline; a 96-well plate for the biobank.
+   IDEA: the lab's own data graphics. A DNA helix of dots and a sample plate (a grid of wells) carry the "dot".
+   PICTURE: a full-width turning DNA helix under the headline; a 96-well plate for the biobank.
    COLOUR and TYPE: paper white, ink navy, violet for the brand, teal only for signal. Funnel Display + Funnel Sans.
    LAYOUT: editorial, wide margins, rules instead of cards, people given room. */
 :root{--paper:#F6F5F1;--ink:#16132B;--soft:#5B586E;--rule:#D9D6CC;--violet:#5A47C8;--violet-l:#E9E5FB;--teal:#22968B;--teal-l:#D7F0EC;
@@ -31,7 +31,7 @@ h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-0.025em;marg
 <header class="top"><div class="wrap">
 <a class="logo" href="index.html"><img src="assets/biodot-wordmark.svg" alt="BIODOT Lab, home" width="943" height="246"></a>
 <button class="nav-btn" id="navbtn" aria-expanded="false" aria-controls="navlist">Menu</button>
-<ul class="navlist" id="navlist"><li><a href="index.html" aria-current="page">Home</a></li><li><a href="team.html">People</a></li><li><a href="research.html">Research</a></li><li><a href="biobank.html">Biobank</a></li><li><a href="publications.html">Publications</a></li><li><a href="news.html">News</a></li><li><a href="join-us.html">Join us</a></li></ul>
+<ul class="navlist" id="navlist"><li><a href="index.html" aria-current="page">Home</a></li><li><a href="team.html">People</a></li><li><a href="research.html">Research</a></li><li><a href="biobank.html">Biobank</a></li><li><a href="publications.html">Publications</a></li><li><a href="news.html">News</a></li><li><a href="alumni.html">Alumni</a></li><li><a href="join-us.html">Join us</a></li></ul>
 </div></header>
 
 <style>
@@ -45,7 +45,7 @@ h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-0.025em;marg
 .pill{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;border:1.5px solid var(--ink)}
 .pill.fill{background:var(--ink);color:var(--paper)}
 .pill:hover{background:var(--violet);border-color:var(--violet);color:#fff}
-.plot{position:relative;margin-top:clamp(36px,5vw,64px);height:clamp(240px,30vw,380px);border-top:1px solid var(--rule)}
+.plot{position:relative;margin-top:clamp(36px,5vw,64px);height:clamp(200px,24vw,320px)}
 .plot canvas{position:absolute;inset:0;width:100%;height:100%}
 .plot-note{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--soft);padding:10px 0 0;border-top:1.5px solid var(--ink)}
 @media(max-width:820px){.hero-grid{grid-template-columns:1fr}}
@@ -58,8 +58,7 @@ h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-0.025em;marg
 <div class="links"><a class="pill fill" href="research.html">Our research</a><a class="pill" href="team.html">Meet the people</a></div>
 </div>
 </div>
-<div class="plot" role="img" aria-label="Illustration of a Manhattan plot: thousands of dots across the genome, with a few teal peaks rising above the significance line"><canvas id="plot"></canvas></div>
-<div class="plot-note"><span>Every dot is a genetic variant. The teal peaks are the signals worth chasing.</span><span>Illustration, not real data</span></div>
+<div class="plot" role="img" aria-label="Illustration of a DNA double helix drawn in dots"><canvas id="plot"></canvas></div>
 </div></section>
 
 <style>
@@ -79,7 +78,7 @@ h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-0.025em;marg
 @media(max-width:820px){.sec-head{grid-template-columns:1fr}.themes a{grid-template-columns:20px minmax(0,1fr) 28px;gap:6px 12px}.themes .ico{grid-area:1/1}.themes h3{grid-area:1/2}.themes .go{grid-area:1/3}.themes p{grid-area:2/2/3/4}}
 </style>
 <section class="sec"><div class="w">
-<div class="sec-head"><h2>Five ways in</h2><p>Our work runs as one pipeline: open tools to read the genome, markers to track the disease, targets for new drugs, and trials designed around what we learn.</p></div>
+<div class="sec-head"><h2>Our research areas</h2><p>Our work runs as one pipeline: open tools to read the genome, markers to track the disease, targets for new drugs, and trials designed around what we learn.</p></div>
 <ul class="themes" id="themes"></ul>
 </div></section>
 
@@ -149,11 +148,10 @@ h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-0.025em;marg
 
 <footer class="foot2"><div class="wrap">
 <div class="foot2-grid">
-<div><h2>Work with us</h2><p>We welcome PhD, MSc and postdoc enquiries, and collaborators who want to use our tools or the biobank.</p><a class="pill" href="join-us.html">Join the lab</a></div>
-<div><h3>Find us</h3><address>Maurice Wohl Clinical Neuroscience Institute<br>King's College London<br>5 Cutcombe Road, London SE5 9RX</address></div>
+<div><h2>Be part of the lab</h2><p>We welcome PhD, MSc and postdoc enquiries, and collaborators who want to use our tools or the biobank.</p><div class="pills"><a class="pill fill" href="join-us.html">Join us</a><a class="pill" href="mailto:Ahmad.al_khleifat@kcl.ac.uk">Collaborate with us</a></div></div>
+<div><h3>Find us</h3><address>Maurice Wohl Clinical Neuroscience Institute<br>King's College London<br>5 Cutcombe Road, London SE5 9RX</address><a href="https://www.kcl.ac.uk"><img class="kcl" src="assets/logos/kcl.png" alt="King's College London" width="360" height="275"></a></div>
 <div><h3>More</h3><ul>
 <li><a href="collaborators.html">Collaborators and funders</a></li>
-<li><a href="alumni.html">Alumni</a></li>
 <li><a href="mailto:Ahmad.al_khleifat@kcl.ac.uk">Email Ahmad</a></li>
 <li><a href="https://www.linkedin.com/in/ahmad-al-khleifat-b14388243/">Ahmad on LinkedIn</a></li>
 <li><a href="https://github.com/Al-Khleifat-Lab">GitHub</a></li>
@@ -191,21 +189,27 @@ let wells="";
 for(let i=0;i<96;i++){const c=i<57?"on":(i<70?"v":"");wells+=`<span class="well ${c}"></span>`}
 plate.innerHTML=wells;
 
-/* illustrative Manhattan plot, drawn at real pixel size */
+/* a DNA double helix drawn in dots; it turns slowly unless reduced motion is on */
 const cv=document.getElementById("plot"),box=cv.parentElement;
-let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646};
-const pts=[];const chr=22,per=260,peaks={3:6.5,8:8.6,12:7.4,17:9.4,20:7};
-for(let c=0;c<chr;c++){for(let j=0;j<per;j++){let y=-Math.log10(rnd());const p=peaks[c];
- if(p&&Math.abs(j-per/2)<26){const d=1-Math.abs(j-per/2)/26;y=Math.max(y,p*d*d*(0.75+rnd()*0.35))}
- pts.push([c,j,y])}}
-const draw=()=>{const W=box.clientWidth,H=box.clientHeight,r=devicePixelRatio||1;cv.width=W*r;cv.height=H*r;
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let phase=0;
+const draw=()=>{const W=box.clientWidth,H=box.clientHeight,r=devicePixelRatio||1;
+ if(cv.width!==W*r||cv.height!==H*r){cv.width=W*r;cv.height=H*r}
  const g=cv.getContext("2d");g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,W,H);
- const top=10,max=10,sx=W/(chr*per),sy=(H-top-6)/max,dot=W<520?1.6:2.3,line=H-6-7.3*sy;
- g.strokeStyle="#C9C5D9";g.setLineDash([4,5]);g.beginPath();g.moveTo(0,line);g.lineTo(W,line);g.stroke();g.setLineDash([]);
- for(const[c,j,y]of pts){const x=(c*per+j)*sx,yy=H-6-Math.min(y,max)*sy;
-  g.fillStyle=y>7.3?"#22968B":(c%2?"#16132B":"#8E7CF0");g.globalAlpha=y>7.3?1:0.55;
-  g.beginPath();g.arc(x,yy,y>7.3?dot*1.35:dot,0,7);g.fill()}
+ const mid=H/2,amp=H*0.36,step=W<520?13:17,turn=W<520?260:420,base=W<520?3:4.2;
+ const pts=[];
+ for(let x=step/2;x<W;x+=step){const a=(x/turn)*Math.PI*2+phase;
+  pts.push([x,mid+Math.sin(a)*amp,Math.cos(a),0],[x,mid+Math.sin(a+Math.PI)*amp,Math.cos(a+Math.PI),1]);
+  const i=Math.round(x/step);
+  if(i%2===0){g.strokeStyle="rgba(22,19,43,0.12)";g.lineWidth=1.5;g.beginPath();g.moveTo(x,mid+Math.sin(a)*amp);g.lineTo(x,mid+Math.sin(a+Math.PI)*amp);g.stroke()}}
+ pts.sort((p,q)=>p[2]-q[2]);
+ for(const[x,y,z,s]of pts){const d=(z+1)/2,i=Math.round(x/step);
+  const hit=s===0&&(i%23===7||i%31===12);
+  g.globalAlpha=0.35+0.65*d;g.fillStyle=hit?"#22968B":(s?"#16132B":"#8E7CF0");
+  g.beginPath();g.arc(x,y,base*(0.55+0.75*d)*(hit?1.35:1),0,7);g.fill()}
  g.globalAlpha=1};
+const tick=()=>{phase+=0.006;draw();requestAnimationFrame(tick)};
+if(still)draw();else requestAnimationFrame(tick);
 const ro=new ResizeObserver(draw);ro.observe(box);
 
 }
