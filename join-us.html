@@ -9,28 +9,18 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;600;800&amp;family=Funnel+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=5">
+<link rel="stylesheet" href="css/redesign.css?v=6">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="site-header">
-<div class="wrap bar">
-<a class="brand" href="index.html" aria-label="BIODOT Lab, home">
-<img src="assets/biodot-mark-light.svg" alt="" width="42" height="42"><span>BIODOT<small>LAB</small></span>
-</a>
-<nav class="nav" aria-label="Main">
-<ul><li><a href="index.html">Home</a></li><li><a href="team.html">Team</a></li><li><a href="research.html">Research</a></li><li><a href="biobank.html">Biobank</a></li><li><a href="publications.html">Publications</a></li><li><a href="news.html">News</a></li><li><a href="collaborators.html">Collaborators</a></li><li><a href="alumni.html">Alumni</a></li><li><a href="join-us.html" aria-current="page">Join us</a></li></ul>
-</nav>
-<details class="menu">
-<summary aria-label="Open menu">Menu</summary>
-<nav aria-label="Main">
-<ul><li><a href="index.html">Home</a></li><li><a href="team.html">Team</a></li><li><a href="research.html">Research</a></li><li><a href="biobank.html">Biobank</a></li><li><a href="publications.html">Publications</a></li><li><a href="news.html">News</a></li><li><a href="collaborators.html">Collaborators</a></li><li><a href="alumni.html">Alumni</a></li><li><a href="join-us.html" aria-current="page">Join us</a></li></ul>
-</nav>
-</details>
-</div>
-</header>
+<header class="top"><div class="wrap">
+<a class="logo" href="index.html"><img src="assets/biodot-wordmark.svg" alt="BIODOT Lab, home" width="943" height="246"></a>
+<button class="nav-btn" id="navbtn" aria-expanded="false" aria-controls="navlist">Menu</button>
+<ul class="navlist" id="navlist"><li><a href="index.html">Home</a></li><li><a href="team.html">People</a></li><li><a href="research.html">Research</a></li><li><a href="biobank.html">Biobank</a></li><li><a href="publications.html">Publications</a></li><li><a href="news.html">News</a></li><li><a href="join-us.html" aria-current="page">Join us</a></li></ul>
+</div></header>
 
 <main id="main">
 <div class="page-head"><div class="wrap">
@@ -52,35 +42,21 @@
 </div></section>
 </main>
 
-<footer class="site-footer">
-<div class="wrap">
-<div class="foot">
-<div class="foot-brand">
-<img src="assets/biodot-mark-light.svg" alt="" width="48" height="48">
-<p>BIODOT Lab, led by Dr Ahmad Al Khleifat in the Department of Basic and Clinical Neuroscience, King's College London.</p>
-</div>
-<div>
-<h2>Find us</h2>
-<address>
-Maurice Wohl Clinical Neuroscience Institute<br>
-King's College London<br>
-5 Cutcombe Road, London SE5 9RX
-</address>
-</div>
-<div>
-<h2>Get in touch</h2>
-<ul>
+<footer class="foot2"><div class="wrap">
+<div class="foot2-grid">
+<div><h2>Work with us</h2><p>We welcome PhD, MSc and postdoc enquiries, and collaborators who want to use our tools or the biobank.</p><a class="pill" href="join-us.html">Join the lab</a></div>
+<div><h3>Find us</h3><address>Maurice Wohl Clinical Neuroscience Institute<br>King's College London<br>5 Cutcombe Road, London SE5 9RX</address></div>
+<div><h3>More</h3><ul>
+<li><a href="collaborators.html">Collaborators and funders</a></li>
+<li><a href="alumni.html">Alumni</a></li>
 <li><a href="mailto:Ahmad.al_khleifat@kcl.ac.uk">Email Ahmad</a></li>
-<li><a href="https://www.linkedin.com/in/ahmad-al-khleifat-b14388243/">LinkedIn</a></li>
-<li><a href="https://x.com/AhmadAlKhleifat">X (Twitter)</a></li>
+<li><a href="https://www.linkedin.com/in/ahmad-al-khleifat-b14388243/">Ahmad on LinkedIn</a></li>
 <li><a href="https://github.com/Al-Khleifat-Lab">GitHub</a></li>
-<li><a href="join-us.html">Join the lab</a></li>
-</ul>
+</ul></div>
 </div>
-</div>
-<p class="foot-base">&copy; 2026 BIODOT Lab, King's College London</p>
-</div>
-</footer>
+<div class="foot2-base"><span>&copy; 2026 BIODOT Lab, King's College London</span><span>Led by Dr Ahmad Al Khleifat</span></div>
+</div></footer>
 <script src="js/site.js?v=5"></script>
+<script>{const b=document.getElementById("navbtn"),n=document.getElementById("navlist");b&&b.addEventListener("click",()=>{const o=n.classList.toggle("open");b.setAttribute("aria-expanded",o)})}</script>
 </body>
 </html>

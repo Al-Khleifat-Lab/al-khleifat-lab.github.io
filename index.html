@@ -4,137 +4,212 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BIODOT Lab</title>
-<meta name="description" content="BIODOT Lab at King's College London, led by Dr Ahmad Al Khleifat: big data and precision medicine for ALS and neurodegeneration.">
-<link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=5">
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;600;800&family=Funnel+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a confident research group, warm not corporate.
+   IDEA: the lab's own data graphics. A Manhattan plot (one dot per variant) and a sample plate (a grid of wells) carry the "dot".
+   PICTURE: a full-width Manhattan plot under the headline; a 96-well plate for the biobank.
+   COLOUR and TYPE: paper white, ink navy, violet for the brand, teal only for signal. Funnel Display + Funnel Sans.
+   LAYOUT: editorial, wide margins, rules instead of cards, people given room. */
+:root{--paper:#F6F5F1;--ink:#16132B;--soft:#5B586E;--rule:#D9D6CC;--violet:#5A47C8;--violet-l:#E9E5FB;--teal:#22968B;--teal-l:#D7F0EC;
+  --display:"Funnel Display","Helvetica Neue",Arial,sans-serif;--text:"Funnel Sans","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--text);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding:0 max(4vw,20px)}
+h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-0.025em;margin:0;text-wrap:balance}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="css/redesign.css?v=6">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
 
-<header class="site-header">
-<div class="wrap bar">
-<a class="brand" href="index.html" aria-label="BIODOT Lab, home">
-<img src="assets/biodot-mark-light.svg" alt="" width="42" height="42"><span>BIODOT<small>LAB</small></span>
-</a>
-<nav class="nav" aria-label="Main">
-<ul><li><a href="index.html" aria-current="page">Home</a></li><li><a href="team.html">Team</a></li><li><a href="research.html">Research</a></li><li><a href="biobank.html">Biobank</a></li><li><a href="publications.html">Publications</a></li><li><a href="news.html">News</a></li><li><a href="collaborators.html">Collaborators</a></li><li><a href="alumni.html">Alumni</a></li><li><a href="join-us.html">Join us</a></li></ul>
-</nav>
-<details class="menu">
-<summary aria-label="Open menu">Menu</summary>
-<nav aria-label="Main">
-<ul><li><a href="index.html" aria-current="page">Home</a></li><li><a href="team.html">Team</a></li><li><a href="research.html">Research</a></li><li><a href="biobank.html">Biobank</a></li><li><a href="publications.html">Publications</a></li><li><a href="news.html">News</a></li><li><a href="collaborators.html">Collaborators</a></li><li><a href="alumni.html">Alumni</a></li><li><a href="join-us.html">Join us</a></li></ul>
-</nav>
-</details>
-</div>
-</header>
+<header class="top"><div class="wrap">
+<a class="logo" href="index.html"><img src="assets/biodot-wordmark.svg" alt="BIODOT Lab, home" width="943" height="246"></a>
+<button class="nav-btn" id="navbtn" aria-expanded="false" aria-controls="navlist">Menu</button>
+<ul class="navlist" id="navlist"><li><a href="index.html" aria-current="page">Home</a></li><li><a href="team.html">People</a></li><li><a href="research.html">Research</a></li><li><a href="biobank.html">Biobank</a></li><li><a href="publications.html">Publications</a></li><li><a href="news.html">News</a></li><li><a href="join-us.html">Join us</a></li></ul>
+</div></header>
 
-<main id="main">
-<section class="hero"><div class="wrap hero-grid">
+<style>
+.hero{padding:clamp(40px,7vw,96px) 0 0}
+.hero-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,5vw,72px);align-items:end}
+.hero h1{font-size:clamp(40px,6.2vw,84px);line-height:0.98}
+.hero h1{font-size:clamp(52px,8vw,112px)}.hero h1 .sub{display:block;font-size:0.36em;line-height:1.1;letter-spacing:-0.02em;color:var(--violet);margin-top:0.3em;font-weight:600}
+.hero h1 .dot{display:inline-block;width:0.2em;height:0.2em;border-radius:50%;background:var(--teal);margin-left:0.04em}
+.lede{font-size:19px;color:var(--soft);max-width:34em;margin:0 0 22px}
+.links{display:flex;flex-wrap:wrap;gap:12px}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;border:1.5px solid var(--ink)}
+.pill.fill{background:var(--ink);color:var(--paper)}
+.pill:hover{background:var(--violet);border-color:var(--violet);color:#fff}
+.plot{position:relative;margin-top:clamp(36px,5vw,64px);height:clamp(240px,30vw,380px);border-top:1px solid var(--rule)}
+.plot canvas{position:absolute;inset:0;width:100%;height:100%}
+.plot-note{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--soft);padding:10px 0 0;border-top:1.5px solid var(--ink)}
+@media(max-width:820px){.hero-grid{grid-template-columns:1fr}}
+</style>
+<section class="hero"><div class="w">
+<div class="hero-grid">
+<h1>BIODOT Lab<span class="dot" aria-hidden="true"></span><span class="sub">Advancing ALS research through big data</span></h1>
 <div>
-<h1><img src="assets/biodot-wordmark.svg" alt="BIODOT Lab: bioinformatics, biomarkers, drug discovery, omics and trials" width="943" height="246"></h1>
-<p class="hero-lede">We use big data to understand amyotrophic lateral sclerosis (ALS, also known as motor neuron disease) and other neurodegenerative diseases: finding the genes behind them, the biomarkers that track them, and better ways to test new treatments.</p>
-<div class="hero-actions">
-<a class="btn btn-solid" href="research.html">See our research</a>
-<a class="btn btn-line" href="team.html">Meet the team</a>
+<p class="lede">We study amyotrophic lateral sclerosis, also called motor neuron disease, and related conditions. We look for the genes behind them, the biomarkers that track them, and better ways to test new treatments.</p>
+<div class="links"><a class="pill fill" href="research.html">Our research</a><a class="pill" href="team.html">Meet the people</a></div>
 </div>
 </div>
-<figure style="margin:0">
-<svg class="net" viewBox="-232 -232 464 464" role="group" aria-label="Our five research themes"><g class="cell" aria-hidden="true" style="animation-delay:0s"><circle class="orbit" r="158"/><line class="edge" x1="0" y1="0" x2="0.0" y2="-158.0"/><line class="edge" x1="0" y1="0" x2="150.3" y2="-48.8"/><line class="edge" x1="0" y1="0" x2="92.9" y2="127.8"/><line class="edge" x1="0" y1="0" x2="-92.9" y2="127.8"/><line class="edge" x1="0" y1="0" x2="-150.3" y2="-48.8"/></g><g class="cell hub" style="animation-delay:0.1s"><circle r="66"/><image href="assets/biodot-mark-light.svg" x="-40" y="-40" width="80" height="80"/></g><a class="cell" href="research.html#bioinformatics" style="animation-delay:0.35s"><circle cx="0.0" cy="-158.0" r="60"/><text x="0.0" y="-153.0"><tspan x="0.0" dy="0">Bioinformatics</tspan></text></a><a class="cell" href="research.html#biomarkers" style="animation-delay:0.47s"><circle cx="150.3" cy="-48.8" r="60"/><text x="150.3" y="-43.8"><tspan x="150.3" dy="0">Biomarkers</tspan></text></a><a class="cell" href="research.html#omics" style="animation-delay:0.59s"><circle cx="92.9" cy="127.8" r="60"/><text x="92.9" y="132.8"><tspan x="92.9" dy="0">Omics</tspan></text></a><a class="cell" href="research.html#trials" style="animation-delay:0.71s"><circle cx="-92.9" cy="127.8" r="60"/><text x="-92.9" y="132.8"><tspan x="-92.9" dy="0">Trials</tspan></text></a><a class="cell" href="research.html#drug-discovery" style="animation-delay:0.83s"><circle cx="-150.3" cy="-48.8" r="60"/><text x="-150.3" y="-52.3"><tspan x="-150.3" dy="0">Drug</tspan><tspan x="-150.3" dy="1.2em">discovery</tspan></text></a></svg>
-<figcaption class="net-note">Choose a theme to read more about it.</figcaption>
-</figure>
+<div class="plot" role="img" aria-label="Illustration of a Manhattan plot: thousands of dots across the genome, with a few teal peaks rising above the significance line"><canvas id="plot"></canvas></div>
+<div class="plot-note"><span>Every dot is a genetic variant. The teal peaks are the signals worth chasing.</span><span>Illustration, not real data</span></div>
 </div></section>
 
-<section class="section"><div class="wrap">
-<div class="section-head"><h2>What we do</h2></div>
-<ul class="themes">
-<li><h3><a href="research.html#bioinformatics" style="color:inherit;text-decoration:none">Bioinformatics</a></h3><p>Open tools for sequencing analysis, from DNAscan to structural variant calling.</p></li>
-<li><h3><a href="research.html#biomarkers" style="color:inherit;text-decoration:none">Biomarkers</a></h3><p>Blood and protein markers that diagnose ALS and track how fast it progresses.</p></li>
-<li><h3><a href="research.html#drug-discovery" style="color:inherit;text-decoration:none">Drug discovery</a></h3><p>Using genetics and AI to find new treatment targets and rank existing ones.</p></li>
-<li><h3><a href="research.html#omics" style="color:inherit;text-decoration:none">Omics</a></h3><p>Whole genomes from thousands of people with ALS, across every ancestry.</p></li>
-<li><h3><a href="research.html#trials" style="color:inherit;text-decoration:none">Trials</a></h3><p>Staging, stratification and genotype-response tools that make trials work better.</p></li>
-</ul>
+<style>
+.sec{padding:clamp(56px,8vw,112px) 0}
+.sec-head{display:grid;grid-template-columns:1fr 2fr;gap:24px;margin-bottom:28px}
+.sec-head h2{font-size:clamp(30px,3.6vw,46px);line-height:1.02}
+.sec-head p{margin:0;color:var(--soft);max-width:38em;align-self:end}
+.themes{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink)}
+.themes a{display:grid;grid-template-columns:28px 1.1fr 2fr 40px;gap:20px;align-items:center;padding:24px 0;border-bottom:1px solid var(--rule);text-decoration:none;transition:padding .25s ease,background .25s ease}
+.themes .ico{width:14px;height:14px;border-radius:50%;background:var(--violet);justify-self:center;transition:transform .25s ease,background .25s ease}
+.themes h3{font-size:clamp(22px,2.4vw,30px)}
+.themes p{margin:0;color:var(--soft)}
+.themes .go{font-size:24px;justify-self:end;transition:transform .25s ease}
+.themes a:hover{padding-left:12px;background:var(--violet-l)}
+.themes a:hover .ico{background:var(--teal);transform:scale(1.6)}
+.themes a:hover .go{transform:translateX(4px)}
+@media(max-width:820px){.sec-head{grid-template-columns:1fr}.themes a{grid-template-columns:20px minmax(0,1fr) 28px;gap:6px 12px}.themes .ico{grid-area:1/1}.themes h3{grid-area:1/2}.themes .go{grid-area:1/3}.themes p{grid-area:2/2/3/4}}
+</style>
+<section class="sec"><div class="w">
+<div class="sec-head"><h2>Five ways in</h2><p>Our work runs as one pipeline: open tools to read the genome, markers to track the disease, targets for new drugs, and trials designed around what we learn.</p></div>
+<ul class="themes" id="themes"></ul>
 </div></section>
 
-<section class="section section-tint"><div class="wrap">
-<div class="section-head"><h2>The team</h2><a class="section-link" href="team.html">Meet the whole team</a></div>
-<ul class="home-team">
-<!-- The main five. Change names here to change who appears on the home page -->
-<li><a href="team.html">
-<div class="member-photo" data-initials="AK"><img src="assets/people/ahmad.jpg" alt="Portrait of Dr Ahmad Al Khleifat"></div>
-<h3>Dr Ahmad Al Khleifat</h3>
-<p class="person-role">Principal Investigator</p>
-</a></li>
-<li><a href="team.html">
-<div class="member-photo" data-initials="MM"></div>
-<h3>Mina Maaref Doost</h3>
-<p class="person-role">PhD Student</p>
-</a></li>
-<li><a href="team.html">
-<div class="member-photo" data-initials="TR"><img src="assets/people/triparna.jpg" alt="Portrait of Triparna Roy"></div>
-<h3>Triparna Roy</h3>
-<p class="person-role">Research Assistant</p>
-</a></li>
-<li><a href="team.html">
-<div class="member-photo" data-initials="SD"><img src="assets/people/sylvia.jpg" alt="Portrait of Sylvia Isabel Durandeau"></div>
-<h3>Sylvia Isabel Durandeau</h3>
-<p class="person-role">Bioinformatician</p>
-</a></li>
-<li><a href="team.html">
-<div class="member-photo" data-initials="ST"><img src="assets/people/simon.jpg" alt="Portrait of Simon Topp"></div>
-<h3>Simon Topp</h3>
-<p class="person-role">Senior Bioinformatician</p>
-</a></li>
-</ul>
-</div></section>
-
-<section class="section"><div class="wrap">
-<div class="section-head"><h2>Find your way around</h2></div>
-<ul class="directory">
-<li><a href="team.html"><strong>Team</strong><span>The people in the lab, what they work on and how to reach them.</span></a></li>
-<li><a href="research.html"><strong>Research</strong><span>Our five themes, from ALS genetics to clinical trials.</span></a></li>
-<li><a href="publications.html"><strong>Publications</strong><span>Papers from the lab, with links to read them.</span></a></li>
-<li><a href="news.html"><strong>News</strong><span>New papers, talks, awards and what's happening in the lab.</span></a></li>
-<li><a href="collaborators.html"><strong>Collaborators and funders</strong><span>The groups we work with and the organisations that support us.</span></a></li>
-<li><a href="alumni.html"><strong>Alumni</strong><span>Former lab members and where they are now.</span></a></li>
-<li><a href="join-us.html"><strong>Join us</strong><span>Open positions and how to get in touch about PhD, MSc or postdoc work.</span></a></li>
-<li><a href="biobank.html"><strong>King's MND Biobank</strong><span>The shared sample and data resource our lab hosts, and how to use it.</span></a></li>
-</ul>
-</div></section>
-</main>
-
-<footer class="site-footer">
-<div class="wrap">
-<div class="foot">
-<div class="foot-brand">
-<img src="assets/biodot-mark-light.svg" alt="" width="48" height="48">
-<p>BIODOT Lab, led by Dr Ahmad Al Khleifat in the Department of Basic and Clinical Neuroscience, King's College London.</p>
+<style>
+.bank{background:var(--ink);color:#EDEBF7}
+.bank-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(32px,5vw,80px);align-items:center}
+.bank h2{font-size:clamp(32px,4vw,52px);line-height:1;color:#fff}
+.bank p{color:#C9C6DD;max-width:34em}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:28px 0;border-top:1px solid #3A3658;padding-top:20px}
+.nums strong{display:block;font:800 clamp(34px,4vw,52px)/1 var(--display);color:#fff;letter-spacing:-0.03em}
+.nums span{font-size:14px;color:#A9A6C2}
+.bank .pill{border-color:#fff;color:#fff}
+.bank .pill:hover{background:var(--teal);border-color:var(--teal)}
+.plate{background:#211D3D;border-radius:28px;padding:clamp(16px,2.5vw,28px);border:1px solid #3A3658}
+.plate-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(5px,0.9vw,10px)}
+.well{aspect-ratio:1;border-radius:50%;background:#2E2950;box-shadow:inset 0 2px 3px rgba(0,0,0,.35)}
+.well.on{background:var(--teal);box-shadow:inset 0 -3px 4px rgba(0,0,0,.18),0 0 0 2px rgba(34,150,139,.25)}
+.well.v{background:#8E7CF0}
+.plate-key{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:#A9A6C2;margin-top:14px}
+.plate-key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:0}
+@media(max-width:820px){.bank-grid{grid-template-columns:1fr}}
+</style>
+<section class="sec bank"><div class="w bank-grid">
+<div>
+<h2>The King's MND Biobank</h2>
+<p>Blood, cerebrospinal fluid and skin samples from people with MND and volunteers, linked to clinical data. It belongs to King's College London; our lab hosts it, processing and storing samples at the Maurice Wohl Clinical Neuroscience Institute.</p>
+<div class="nums"><div><strong>200+</strong><span>participants in the first biobank</span></div><div><strong>333</strong><span>biospecimens processed</span></div><div><strong>500</strong><span>participants we aim for by 2030</span></div></div>
+<a class="pill" href="biobank.html">About the biobank</a>
 </div>
 <div>
-<h2>Find us</h2>
-<address>
-Maurice Wohl Clinical Neuroscience Institute<br>
-King's College London<br>
-5 Cutcombe Road, London SE5 9RX
-</address>
+<div class="plate" aria-hidden="true"><div class="plate-grid" id="plate"></div></div>
+<div class="plate-key"><span><i style="background:#22968B"></i>Blood</span><span><i style="background:#8E7CF0"></i>CSF and skin, new in 2026</span><span><i style="background:#2E2950;border:1px solid #4A4570"></i>Empty well</span></div>
 </div>
-<div>
-<h2>Get in touch</h2>
-<ul>
+</div></section>
+
+<style>
+.people{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,40px) clamp(16px,2.5vw,32px)}
+.person img,.person .ph{width:100%;aspect-ratio:1;border-radius:50%;object-fit:cover;display:block;background:var(--teal-l)}
+.person .ph{display:grid;place-items:center;font:800 40px var(--display);color:var(--teal)}
+.person h3{font-size:20px;margin-top:16px}
+.person p{margin:2px 0 0;font-size:15px;color:var(--soft)}
+.person.lead{grid-column:span 2;grid-row:span 2;display:grid;align-content:start}
+.person.lead h3{font-size:30px}
+.person.lead img{border-radius:50%}
+@media(max-width:820px){.people{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="sec"><div class="w">
+<div class="sec-head"><h2>The people</h2><p>Clinicians, bioinformaticians and lab scientists at King's College London. <a href="team.html">See everyone</a>.</p></div>
+<div class="people" id="people"></div>
+</div></section>
+
+<style>
+.newsrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);border-top:1.5px solid var(--ink);padding-top:24px}
+.newsrow time{font-size:14px;font-weight:600;color:var(--teal)}
+.newsrow h3{font-size:22px;line-height:1.15;margin:6px 0 8px}
+.newsrow p{margin:0;color:var(--soft);font-size:16px}
+@media(max-width:820px){.newsrow{grid-template-columns:1fr}}
+</style>
+<section class="sec" style="padding-top:0"><div class="w">
+<div class="sec-head"><h2>Lately</h2><p><a href="news.html">All news</a></p></div>
+<div class="newsrow">
+<article><time>2026</time><h3>The King's MND Biobank reopens</h3><p>Now collecting blood, cerebrospinal fluid and skin samples.</p></article>
+<article><time>7 May 2026</time><h3>Longitude Prize on ALS Discovery Award</h3><p>Ahmad will lead the Project MinE team, one of twenty teams to receive an award.</p></article>
+<article><time>September 2026</time><h3>Sylvia joins the lab</h3><p>As a Bioinformatician and NIHR Pre-Doctoral Fellow.</p></article>
+</div>
+</div></section>
+
+<footer class="foot2"><div class="wrap">
+<div class="foot2-grid">
+<div><h2>Work with us</h2><p>We welcome PhD, MSc and postdoc enquiries, and collaborators who want to use our tools or the biobank.</p><a class="pill" href="join-us.html">Join the lab</a></div>
+<div><h3>Find us</h3><address>Maurice Wohl Clinical Neuroscience Institute<br>King's College London<br>5 Cutcombe Road, London SE5 9RX</address></div>
+<div><h3>More</h3><ul>
+<li><a href="collaborators.html">Collaborators and funders</a></li>
+<li><a href="alumni.html">Alumni</a></li>
 <li><a href="mailto:Ahmad.al_khleifat@kcl.ac.uk">Email Ahmad</a></li>
-<li><a href="https://www.linkedin.com/in/ahmad-al-khleifat-b14388243/">LinkedIn</a></li>
-<li><a href="https://x.com/AhmadAlKhleifat">X (Twitter)</a></li>
+<li><a href="https://www.linkedin.com/in/ahmad-al-khleifat-b14388243/">Ahmad on LinkedIn</a></li>
 <li><a href="https://github.com/Al-Khleifat-Lab">GitHub</a></li>
-<li><a href="join-us.html">Join the lab</a></li>
-</ul>
+</ul></div>
 </div>
-</div>
-<p class="foot-base">&copy; 2026 BIODOT Lab, King's College London</p>
-</div>
-</footer>
-<script src="js/site.js?v=5"></script>
+<div class="foot2-base"><span>&copy; 2026 BIODOT Lab, King's College London</span><span>Led by Dr Ahmad Al Khleifat</span></div>
+</div></footer>
+
+<script>
+{
+const themes=[
+ ["bioinformatics","Bioinformatics","Open tools that take sequencing data to answers, from DNAscan to structural variants and retroviruses."],
+ ["biomarkers","Biomarkers","Markers in blood and spinal fluid that diagnose ALS and track how fast it progresses."],
+ ["drug-discovery","Drug discovery","Genetics, big data and AI to find new treatment targets and rank drugs to repurpose."],
+ ["omics","Omics","Whole genomes, methylation and expression from thousands of people, through Project MinE."],
+ ["trials","Trials","Staging, prediction and genotype-response tools that make trials smaller, faster and fairer."]];
+document.getElementById("themes").innerHTML=themes.map(([s,t,d])=>
+ `<li><a href="research.html#${s}"><span class="ico"></span><h3>${t}</h3><p>${d}</p><span class="go" aria-hidden="true">→</span></a></li>`).join("");
+
+const people=[
+ ["ahmad","Dr Ahmad Al Khleifat","Principal Investigator",1],
+ ["aminah","Aminah Ali","Postdoctoral Research Associate"],
+ ["zachary","Zachary Chappell","Postdoctoral Researcher"],
+ ["sylvia","Sylvia Isabel Durandeau","Bioinformatician, NIHR Pre-Doctoral Fellow"],
+ ["young","Young Jun Kim","Research Assistant in Epigenetics"],
+ [null,"Mina Maaref Doost","PhD Student"],
+ ["triparna","Triparna Roy","Research Assistant"],
+ ["simon","Simon Topp","Senior Bioinformatician"],
+ ["johanna","Johanna Vallikivi","PhD Student"]];
+document.getElementById("people").innerHTML=people.map(([k,n,r,lead])=>
+ `<div class="person${lead?" lead":""}">${k?`<img src="assets/people/${k}.jpg" alt="Portrait of ${n}" loading="lazy">`:`<div class="ph" aria-hidden="true">${n.split(" ").map(w=>w[0]).filter((c,i,a)=>i==0||i==a.length-1).join("")}</div>`}<h3>${n}</h3><p>${r}</p></div>`).join("");
+
+const plate=document.getElementById("plate");
+let wells="";
+for(let i=0;i<96;i++){const c=i<57?"on":(i<70?"v":"");wells+=`<span class="well ${c}"></span>`}
+plate.innerHTML=wells;
+
+/* illustrative Manhattan plot, drawn at real pixel size */
+const cv=document.getElementById("plot"),box=cv.parentElement;
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646};
+const pts=[];const chr=22,per=260,peaks={3:6.5,8:8.6,12:7.4,17:9.4,20:7};
+for(let c=0;c<chr;c++){for(let j=0;j<per;j++){let y=-Math.log10(rnd());const p=peaks[c];
+ if(p&&Math.abs(j-per/2)<26){const d=1-Math.abs(j-per/2)/26;y=Math.max(y,p*d*d*(0.75+rnd()*0.35))}
+ pts.push([c,j,y])}}
+const draw=()=>{const W=box.clientWidth,H=box.clientHeight,r=devicePixelRatio||1;cv.width=W*r;cv.height=H*r;
+ const g=cv.getContext("2d");g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,W,H);
+ const top=10,max=10,sx=W/(chr*per),sy=(H-top-6)/max,dot=W<520?1.6:2.3,line=H-6-7.3*sy;
+ g.strokeStyle="#C9C5D9";g.setLineDash([4,5]);g.beginPath();g.moveTo(0,line);g.lineTo(W,line);g.stroke();g.setLineDash([]);
+ for(const[c,j,y]of pts){const x=(c*per+j)*sx,yy=H-6-Math.min(y,max)*sy;
+  g.fillStyle=y>7.3?"#22968B":(c%2?"#16132B":"#8E7CF0");g.globalAlpha=y>7.3?1:0.55;
+  g.beginPath();g.arc(x,yy,y>7.3?dot*1.35:dot,0,7);g.fill()}
+ g.globalAlpha=1};
+const ro=new ResizeObserver(draw);ro.observe(box);
+
+}
+</script>
+<script>{const b=document.getElementById("navbtn"),n=document.getElementById("navlist");b&&b.addEventListener("click",()=>{const o=n.classList.toggle("open");b.setAttribute("aria-expanded",o)})}</script>
 </body>
 </html>
