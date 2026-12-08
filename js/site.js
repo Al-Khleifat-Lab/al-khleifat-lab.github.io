@@ -8,7 +8,10 @@ var LAB_MEMBERS = [
   "Maaref Doost M",
   "Durandeau SI",
   "Durandeau S",
-  "Marriott H"
+  "Marriott H",
+  "Vallikivi JK",
+  "Chappell Z",
+  "Topp S"
 ];
 
 /* Bold lab members in author lists */
